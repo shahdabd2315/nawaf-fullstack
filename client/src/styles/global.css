@@ -1,0 +1,125 @@
+/*
+ * Al Nawaf Shipping System — Global Styles
+ * Designed & Developed by Shahd Abdulrahman & Lynn Zarifa
+ *
+ * Design tokens preserved from the original HTML/CSS project.
+ * Migrated to CSS custom properties for React compatibility.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Sora:wght@300;400;500;600;700;800&display=swap');
+
+/* ── DESIGN TOKENS ─────────────────────────────────────────────────────────── */
+:root {
+  --navy:          #0B1F3A;
+  --navy-light:    #122848;
+  --navy-mid:      #1A3A5C;
+  --amber:         #F59E0B;
+  --amber-light:   #FCD34D;
+  --amber-dark:    #D97706;
+
+  --white:         #FFFFFF;
+  --gray-50:       #F8FAFC;
+  --gray-100:      #F1F5F9;
+  --gray-200:      #E2E8F0;
+  --gray-300:      #CBD5E1;
+  --gray-400:      #94A3B8;
+  --gray-500:      #64748B;
+  --gray-600:      #475569;
+  --gray-700:      #334155;
+  --gray-800:      #1E293B;
+
+  --success:       #10B981;
+  --success-bg:    #D1FAE5;
+  --warning:       #F59E0B;
+  --warning-bg:    #FEF3C7;
+  --danger:        #EF4444;
+  --danger-bg:     #FEE2E2;
+  --info:          #3B82F6;
+  --info-bg:       #DBEAFE;
+
+  --surface:       #FFFFFF;
+  --surface-2:     #F8FAFC;
+  --border:        #E2E8F0;
+
+  --shadow-sm:     0 1px 3px rgba(11,31,58,0.08);
+  --shadow-md:     0 4px 16px rgba(11,31,58,0.10);
+  --shadow-lg:     0 10px 40px rgba(11,31,58,0.14);
+  --shadow-amber:  0 8px 32px rgba(245,158,11,0.25);
+
+  --font-ar:       'Tajawal', sans-serif;
+  --font-en:       'Sora', sans-serif;
+
+  --sidebar-w:     260px;
+  --topbar-h:      70px;
+  --radius-sm:     8px;
+  --radius-md:     12px;
+  --radius-lg:     18px;
+  --radius-xl:     24px;
+  --ease:          cubic-bezier(0.4, 0, 0.2, 1);
+  --transition:    0.25s var(--ease);
+}
+
+/* Dark mode */
+[data-theme="dark"] {
+  --surface:    #0F172A;
+  --surface-2:  #1E293B;
+  --border:     #334155;
+  --gray-50:    #1E293B;
+  --gray-100:   #334155;
+  --gray-200:   #475569;
+  --gray-500:   #CBD5E1;
+  --gray-600:   #E2E8F0;
+  --gray-700:   #F1F5F9;
+  --white:      #F8FAFC;
+}
+
+/* ── RESET ──────────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+body {
+  font-family: var(--font-ar);
+  background: var(--surface-2);
+  color: var(--gray-700);
+  direction: rtl;
+  min-height: 100vh;
+}
+
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; font-family: var(--font-ar); }
+input, select, textarea { font-family: var(--font-ar); }
+
+/* ── SCROLLBAR ───────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 100px; }
+
+/* ── ANIMATIONS ──────────────────────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.05); }
+}
+@keyframes gridMove {
+  from { background-position: 0 0; }
+  to   { background-position: 60px 60px; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
